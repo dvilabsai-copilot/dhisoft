@@ -402,6 +402,31 @@ export const defaultHomeContent: HomeContent = {
         videoUrl: "/media/projects/giver.mp4",
         liveDemoUrl: "https://demo.dhisoft.in/giver/",
       },
+     {
+        key: "dvi-transport",
+        slug: "dvi-transport",
+        title: "DVI Transport",
+        eyebrow: "TRAVEL & TRANSPORTATION",
+        category: "TRANSPORT OPERATIONS PLATFORM",
+        shortDescription:
+          "A centralised transport management platform connecting customer enquiries, quotations, reservations, fleet allocation, dispatch operations and financial management.",
+        description:
+          "An end-to-end transport operations platform covering customer management, booking workflows, vehicle and driver allocation, trip sheets, supplier coordination, fleet maintenance, compliance, route management, tariff cards, invoicing, settlements and operational reporting.",
+        visual: "travel",
+        stack: [],
+        capabilities: [
+          "Fleet and dispatch management",
+          "Quotations and reservations",
+          "Transport finance and reporting",
+        ],
+        status: "Portfolio demo",
+        featured: false,
+        sortOrder: 110,
+        isActive: true,
+        videoSource: "mp4",
+        videoUrl: "/media/projects/dvi-transport.mp4",
+        liveDemoUrl: "https://demo.dhisoft.in/dvi-transport/",
+      },
     ],
   },
   domains: {
