@@ -131,30 +131,55 @@ export function ServiceDetailPage({ service }: { service: ServicePageContent }) 
 }
 
 export function TravelIndustryPage() {
-  return <PageFrame><div id="main-content" className="ed-sub-main">
-    <section className="ed-sub-hero ed-travel-hero"><div className="ed-container"><Link className="ed-back-link" href="/services"><ArrowLeft size={15} aria-hidden="true" /> Services</Link><h1>{travelIndustry.title}</h1><p>{travelIndustry.summary}</p><Link className="ed-btn ed-btn-dark" href="#contact">Discuss a travel product <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
-    <section className="ed-sub-section"><div className="ed-container ed-service-story"><div><h2>One journey. Many connected steps.</h2><p>{travelIndustry.problem}</p><h2>Designed around the booking lifecycle</h2><p>{travelIndustry.approach}</p></div><div><h2>Travel product capabilities</h2><ul>{travelIndustry.capabilities.map((item) => <li key={item}>{item}</li>)}</ul></div></div></section>
-    <section className="ed-sub-section">
-      <div className="ed-container ed-service-story">
-        <div>
-          <h2>{travelIndustry.webApps.title}</h2>
-          <p>{travelIndustry.webApps.description}</p>
-          <p>{travelIndustry.webApps.example}</p>
-          <Link href={caseStudyHref("voya-vendor-platform")} className="ed-inline-link">
-            See the Voya travel booking app <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+  return (
+    <PageFrame>
+      <div id="main-content" className="ed-sub-main">
+        <section className="ed-sub-hero ed-travel-hero">
+          <div className="ed-container">
+            <Link className="ed-back-link" href="/services"><ArrowLeft size={15} aria-hidden="true" /> Services</Link>
+            <h1>{travelIndustry.title}</h1>
+            <p>{travelIndustry.summary}</p>
+            <Link className="ed-btn ed-btn-dark" href="#contact">Discuss a travel product <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          </div>
+        </section>
+
+        <div className="ed-sub-section">
+          <div className="ed-container grid gap-12">
+            {travelIndustry.offerings.map((offering) => (
+              <section key={offering.id} id={offering.id} aria-labelledby={`${offering.id}-heading`} className="ed-service-story border-b border-slate-200 pb-12 last:border-b-0 last:pb-0">
+                <div>
+                  <h2 id={`${offering.id}-heading`}>{offering.title}</h2>
+                  <p>{offering.description}</p>
+                  <div className="ed-actions">
+                    <Link href="#contact" className="ed-btn ed-btn-dark">{offering.enquiryLabel} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                    <Link href={caseStudyHref(offering.caseStudySlug)} className="ed-inline-link">{offering.caseStudyLabel} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                  </div>
+                </div>
+                <div>
+                  <ul>{offering.capabilities.map((capability) => <li key={capability}>{capability}</li>)}</ul>
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
-        <div>
-          <h2>{travelIndustry.foodTours.title}</h2>
-          <p>{travelIndustry.foodTours.description}</p>
-          <ul>{travelIndustry.foodTours.workflow.map((step) => <li key={step}>{step}</li>)}</ul>
-        </div>
+
+        <section className="ed-sub-section">
+          <div className="ed-container ed-service-story">
+            <div>
+              <h2>{travelIndustry.foodTours.title}</h2>
+              <p>{travelIndustry.foodTours.description}</p>
+            </div>
+            <div>
+              <ul>{travelIndustry.foodTours.workflow.map((step) => <li key={step}>{step}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <ProjectPlanningSection planning={travelIndustry.planning} />
+        <ContactCallout />
       </div>
-    </section>
-    <section className="ed-sub-work"><div className="ed-container"><h2>Travel software we’ve built</h2><p>See how room reservations, vendor onboarding and agent bookings work in these projects.</p><div className="ed-sub-project-links">{travelIndustry.work.map((name) => <Link key={name} href={portfolioHref(name)}>{name}<ArrowUpRight size={15} aria-hidden="true" /></Link>)}</div></div></section>
-    <ProjectPlanningSection planning={travelIndustry.planning} />
-    <ContactCallout />
-  </div></PageFrame>;
+    </PageFrame>
+  );
 }
 
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
