@@ -4,6 +4,7 @@ import EditorialHomePageClient from '@/components/home/EditorialHomePageClient';
 import { getHomeContent } from '@/lib/cms-api';
 import { homeSearchDescription, homeSearchTitle } from '@/content/home-seo';
 import { aboutDhi } from '@/content/service-pages';
+import { getContactEmail, siteContact } from '@/content/site-contact';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getHomeContent();
@@ -32,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const content = await getHomeContent();
+  const contactEmail = getContactEmail(content.footer.email);
   const url = new URL("/", process.env.NEXT_PUBLIC_SITE_URL ?? "https://dhisoft.in");
   const organization = {
     "@context": "https://schema.org",
@@ -41,11 +43,13 @@ export default async function Home() {
     legalName: aboutDhi.legalName,
     url: url.href,
     logo: new URL("/images/dhisoft-logo.png", url).href,
+    email: contactEmail,
+    telephone: siteContact.telephone,
     address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
   };
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
-    <EditorialHomePageClient content={content} />
+    <EditorialHomePageClient content={content} contactEmail={contactEmail} />
   </>;
 }

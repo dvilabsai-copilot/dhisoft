@@ -252,6 +252,7 @@
 .ed .ed-sub-hero .ed-container { display: grid; justify-items: start; }
 .ed .ed-back-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: clamp(32px, 5vw, 64px); color: #194d7f; font-size: 15px; font-weight: 650; }
 .ed .ed-sub-hero h1 { max-width: 1000px; margin: 0 0 24px; color: #10243a; font: 500 clamp(48px, 9vw, 112px)/.94 var(--ed-serif); letter-spacing: -.055em; }
+.ed .ed-contact-page h1 { font-size: clamp(44px, 5.4vw, 80px); }
 .ed .ed-sub-hero p { max-width: 62ch; margin: 0 0 28px; color: #253f5d; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; }
 .ed .ed-sub-section { padding: clamp(72px, 9vw, 124px) 0; }
 .ed .ed-sub-section h2, .ed .ed-sub-work h2, .ed .ed-sub-contact h2 { max-width: 18ch; margin: 0 0 24px; font: 500 clamp(34px, 5.2vw, 68px)/1.02 var(--ed-serif); letter-spacing: -.045em; }
@@ -305,8 +306,9 @@
 .ed .ed-sub-contact > .ed-container > div > p { max-width: 48ch; color: #304a69; font-size: 17px; }
 .ed .ed-sub-email { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: #084d94; font-weight: 700; }
 .ed .ed-sub-contact .ed-contact-form > form { padding: 0; background: transparent; }
-.ed .ed-capabilities-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding: 24px 0; border-top: 1px solid #c9d7e6; }
+.ed .ed-capabilities-footer { display: grid; gap: 12px; margin-top: 40px; padding: 24px 0; border-top: 1px solid #c9d7e6; }
 .ed .ed-capabilities-footer p { margin: 0; color: #203c5d; font-size: 17px; }
+.ed .ed-capability-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .ed .ed-inline-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #084d94; font-size: 15px; font-weight: 700; }
 .ed .ed-domain-card .ed-inline-link { grid-column: 2; justify-self: start; margin-top: 6px; }
 .ed .ed-practice { background: #e2ebf4; }
@@ -337,7 +339,7 @@
   .ed .ed-sub-hero h1 { font-size: clamp(45px, 13vw, 64px); }
   .ed .ed-service-link { min-height: 100px; }
   .ed .ed-service-link small { font-size: 15px; }
-  .ed .ed-capabilities-footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .ed .ed-capability-links { flex-direction: column; align-items: flex-start; }
   .ed .ed-sub-work { padding-block: 64px; }
   .ed .ed-sub-project-links { display: grid; gap: 6px; }
 }

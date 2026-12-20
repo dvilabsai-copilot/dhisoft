@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!study) notFound();
 
   const url = caseStudyHref(study.slug);
+  const screenshot = study.screenshot;
   return {
     title: study.searchTitle,
     description: study.summary,
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       title: `${study.searchTitle} | DHISOFT`,
       description: study.summary,
-      images: [{ url: study.screenshot.src, width: 1280, height: 800, alt: study.screenshot.alt }],
+      images: screenshot ? [{ url: screenshot.src, width: screenshot.width, height: screenshot.height, alt: screenshot.alt }] : undefined,
     },
   };
 }
