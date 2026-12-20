@@ -108,16 +108,48 @@ export function getServicePage(slug: string) {
 
 export const travelIndustry = {
   title: "Travel software development",
-  summary: "DHISOFT builds travel booking web apps, hotel booking engines, travel agent portals and food tour booking software for travel and hospitality businesses.",
-  problem: "Travel workflows cross customers, agents, properties, suppliers, availability and payments. When those steps live in separate tools, teams have to bridge the gaps by hand.",
-  capabilities: ["Direct booking and reservation flows", "Travel enquiry, itinerary and quotation workflows", "Vendor and agent-facing product surfaces", "Availability, booking and operational records", "Supplier APIs, payment events and background jobs"],
-  approach: "We model the booking lifecycle and its edge cases first: availability, holds, confirmation, cancellation and recovery. The product experience and integration boundaries are then designed around that lifecycle.",
-  work: ["RainWood Direct Booking Engine", "Voya Vendor Platform", "Travel OS"],
-  webApps: {
-    title: "Travel app development for booking and operations",
-    description: "We build browser-based travel apps that guests can use on a phone or desktop. Guests can find an available date and book, agents can make reservations, and vendors can manage listings and availability from their own workspace.",
-    example: "The Voya Vendor Platform shows how vendors list tours and attractions, and how agents find and book those experiences.",
-  },
+  summary: "DHISOFT builds direct hotel booking engines, B2B travel marketplaces and travel operations software for hotels, tour operators and travel businesses.",
+  offerings: [
+    {
+      id: "hotel-booking-engines",
+      title: "Hotel booking engines",
+      description: "Build a direct booking flow for a single hotel or a group of properties. Guests can check room availability, see rates for their dates and occupancy, and reserve from the hotel’s website.",
+      capabilities: [
+        "Set room availability and occupancy-based rates by property and date.",
+        "Hold rooms during checkout and confirm a reservation once payment is verified.",
+        "Return rooms to inventory when a hold expires or a reservation is cancelled.",
+      ],
+      caseStudySlug: "rainwood",
+      caseStudyLabel: "Read the RainWood booking engine case study",
+      enquiryLabel: "Discuss a hotel booking engine",
+    },
+    {
+      id: "b2b-travel-marketplaces",
+      title: "B2B travel marketplaces",
+      description: "Give vendors a workspace to publish tours, tickets and attractions, and give travel agents a portal to find availability and place bookings. Marketplace operators can manage what happens after a booking is made.",
+      capabilities: [
+        "Onboard and verify vendors before they publish listings.",
+        "Manage catalogues, availability and agent bookings across suppliers.",
+        "Track fulfilment, payments and vendor settlements against shared booking records.",
+      ],
+      caseStudySlug: "voya-vendor-platform",
+      caseStudyLabel: "Read the Voya Vendor Platform case study",
+      enquiryLabel: "Discuss a B2B travel marketplace",
+    },
+    {
+      id: "travel-operations",
+      title: "Travel operations software",
+      description: "Connect the work that takes a trip from enquiry to operation. Sales, reservations and operations teams can work from the same trip record as the itinerary, price and booking status change.",
+      capabilities: [
+        "Capture customer requirements and build a costed itinerary.",
+        "Turn the itinerary into a quotation and carry the agreed details into the booking.",
+        "Give each team the trip details and payment status it needs for the next handoff.",
+      ],
+      caseStudySlug: "travel-os",
+      caseStudyLabel: "Read the Travel OS case study",
+      enquiryLabel: "Discuss a travel operations project",
+    },
+  ],
   foodTours: {
     title: "Food tour booking software",
     description: "Give guests a clear view of tour dates, start times, meeting points and remaining seats. Give operators a way to manage capacity, guest changes and the list their guide needs on the day.",
