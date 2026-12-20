@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...caseStudies.map(({ slug }) => caseStudyHref(slug)),
     "/industries/travel-hospitality",
     "/about",
+    "/contact",
   ];
   return paths.map((path) => ({ url: new URL(path, siteUrl).toString() }));
 }

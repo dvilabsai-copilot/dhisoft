@@ -6,11 +6,12 @@ export type CaseStudy = {
   challenge: string;
   workflow: { title: string; description: string }[];
   result: string;
-  screenshot: { src: string; alt: string; caption: string };
-  demoUrl: string;
+  screenshot?: { src: string; alt: string; caption: string; width: number; height: number };
+  demoUrl?: string;
   recording?: string;
   sourceUrl?: string;
   serviceSlug: string;
+  industry?: "travel-hospitality";
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -30,10 +31,13 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/projects/rainwood-direct-booking.jpg",
       alt: "RainWood Hotels booking form with hotel, travel dates, rooms, and guest counts",
       caption: "The RainWood public demo starts with a room search by property, dates, and occupancy.",
+      width: 1280,
+      height: 800,
     },
     demoUrl: "https://demo.dhisoft.in/rainwood",
     sourceUrl: "https://github.com/kkversile/rainwood",
     serviceSlug: "api-integrations",
+    industry: "travel-hospitality",
   },
   {
     slug: "voya-vendor-platform",
@@ -51,10 +55,50 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/projects/voya-vendor-console.jpg",
       alt: "Voya Partner Hub with the registration entry point for tours and attractions vendors",
       caption: "The public Voya Partner Hub introduces the vendor registration process.",
+      width: 1280,
+      height: 800,
     },
     demoUrl: "https://demo.dhisoft.in/voya/",
     recording: "/media/projects/voya-vendor-platform-updated-i.mp4",
     serviceSlug: "saas-product-engineering",
+    industry: "travel-hospitality",
+  },
+  {
+    slug: "travel-os",
+    title: "Travel OS",
+    searchTitle: "Travel OS: Travel Operations Workflow Case Study",
+    summary: "Explore the Travel OS portfolio project, a multi-tenant workflow system for travel enquiries, itineraries, quotations, bookings, and operations.",
+    challenge: "A travel enquiry changes hands as teams put together an itinerary, calculate costs, prepare a quote, and coordinate a booking. Each handoff needs the context from the previous step.",
+    workflow: [
+      { title: "Capture the travel enquiry", description: "Start with the customer and enquiry, which provide the context for planning the trip." },
+      { title: "Build and cost the itinerary", description: "Use the itinerary and costing workflow to prepare a quotation for the enquiry." },
+      { title: "Carry the booking into operations", description: "The workflow connects booking and payment records with the role-based work of the operations team." },
+    ],
+    result: "The portfolio system brings enquiry, itinerary, costing, quotation, booking, payment, and operations into the same multi-tenant application.",
+    sourceUrl: "https://github.com/kkversile/dhisoft-travel-os",
+    serviceSlug: "enterprise-workflows",
+    industry: "travel-hospitality",
+  },
+  {
+    slug: "yes-we-care-admin",
+    title: "Yes We Care Admin Panel",
+    searchTitle: "Yes We Care: Care Enquiry Workflow Case Study",
+    summary: "See how the Yes We Care portfolio demo organizes care service enquiries, follow-ups, and coordination in an administrative workspace.",
+    challenge: "Care service enquiries can involve different kinds of assistance. Staff need a common place to see incoming requests and keep track of follow-ups while coordinating the next step.",
+    workflow: [
+      { title: "Organize incoming enquiries", description: "Review incoming care service and assistance requests in the administrative workspace." },
+      { title: "Track follow-ups", description: "Keep follow-up work visible alongside the requests it relates to." },
+      { title: "Coordinate assistance", description: "Use the workspace to support coordination across hospital assistance, home care, elder care, and healthcare concierge services." },
+    ],
+    result: "The portfolio demo shows a central administrative interface for reviewing service enquiries and organizing the follow-up work that supports day-to-day care operations.",
+    screenshot: {
+      src: "/images/projects/yes-we-care-admin-pr6.jpg",
+      alt: "Yes We Care admin workspace with navigation for content, services, FAQs, and enquiries",
+      caption: "The Yes We Care portfolio demo includes an Enquiries area alongside its content tools.",
+      width: 1196,
+      height: 546,
+    },
+    serviceSlug: "enterprise-workflows",
   },
 ];
 

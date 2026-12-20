@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { ServicePageContent } from "@/content/service-pages";
 import { aboutDhi, getServicePage, servicePages, travelIndustry } from "@/content/service-pages";
 import { caseStudyHref, getCaseStudy, type CaseStudy } from "@/content/case-studies";
+import { siteContact } from "@/content/site-contact";
 import ContactForm from "@/components/contact/ContactForm";
 import SiteMotion from "@/components/home/SiteMotion";
 import "./editorial-home.css";
@@ -12,25 +13,45 @@ function SiteHeader() {
   return <header className="ed-header"><div className="ed-container ed-nav">
     <Link className="ed-brand ed-brand-logo" href="/" aria-label="DHISOFT homepage"><Image src="/images/dhisoft-logo.png" alt="DHISOFT" width={625} height={451} priority /></Link>
     <nav className="ed-sub-nav" aria-label="Primary navigation"><Link href="/#work">Work</Link><Link href="/services">Services</Link><Link href="/industries/travel-hospitality">Travel & hospitality</Link><Link href="/about">About</Link></nav>
-    <details className="ed-sub-mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><Link href="/#work">Work</Link><Link href="/services">Services</Link><Link href="/industries/travel-hospitality">Travel & hospitality</Link><Link href="/about">About</Link></nav></details>
-    <Link className="ed-btn ed-btn-dark ed-nav-cta" href="/#contact">Discuss your project <ArrowUpRight size={14} aria-hidden="true" /></Link>
+    <details className="ed-sub-mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><Link href="/#work">Work</Link><Link href="/services">Services</Link><Link href="/industries/travel-hospitality">Travel & hospitality</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link></nav></details>
+    <Link className="ed-btn ed-btn-dark ed-nav-cta" href="/contact">Discuss your project <ArrowUpRight size={14} aria-hidden="true" /></Link>
   </div></header>;
 }
 
-function SiteFooter() {
+function SiteFooter({ email = siteContact.email }: { email?: string }) {
   return <footer className="ed-footer"><div className="ed-container ed-footer-grid">
     <div><Link className="ed-brand ed-brand-logo" href="/" aria-label="DHISOFT homepage"><Image src="/images/dhisoft-logo.png" alt="DHISOFT" width={625} height={451} /></Link><p>Custom software, SaaS products and operational systems shaped around real work.</p></div>
     <div><h2>Explore</h2><Link href="/services">Services</Link><Link href="/industries/travel-hospitality">Travel & hospitality</Link><Link href="/#work">Selected work</Link><Link href="/about">About DHI</Link></div>
-    <div><h2>Talk to us</h2><a href="mailto:info@dhisoft.in">info@dhisoft.in</a><a href="tel:+917207160372">+91 7207160372</a><Link href="/#contact">Start a project <ArrowUpRight size={13} aria-hidden="true" /></Link></div>
+    <div><h2>Talk to us</h2><a href={`mailto:${email}`}>{email}</a><a href={`tel:${siteContact.telephone}`}>{siteContact.phoneLabel}</a><Link href="/contact">Start a project <ArrowUpRight size={13} aria-hidden="true" /></Link></div>
   </div><div className="ed-container ed-footer-wordmark ed-reveal" aria-hidden="true">DHISOFT</div><div className="ed-container ed-footer-bottom"><span>© {new Date().getFullYear()} DHI Software Systems Private Limited</span><Link href="/">DHISOFT homepage</Link></div></footer>;
 }
 
-function PageFrame({ children }: { children: React.ReactNode }) {
-  return <main className="ed ed-subpage"><SiteMotion /><a className="ed-skip" href="#main-content">Skip to content</a><SiteHeader />{children}<SiteFooter /></main>;
+function PageFrame({ children, contactEmail }: { children: React.ReactNode; contactEmail?: string }) {
+  return <main className="ed ed-subpage"><SiteMotion /><a className="ed-skip" href="#main-content">Skip to content</a><SiteHeader />{children}<SiteFooter email={contactEmail} /></main>;
 }
 
 function ContactCallout() {
-  return <section className="ed-sub-contact" id="contact"><div className="ed-container ed-sub-contact-grid"><div><h2>Tell us what needs to work better.</h2><p>Share the workflow, the people involved and what is getting in the way. We’ll start with the problem and work out a sensible next step.</p><a className="ed-sub-email" href="mailto:info@dhisoft.in">info@dhisoft.in <ArrowUpRight size={16} aria-hidden="true" /></a></div><ContactForm endpoint="/api/leads" /></div></section>;
+  return <section className="ed-sub-contact" id="contact"><div className="ed-container ed-sub-contact-grid"><div><h2>Tell us what needs to work better.</h2><p>Share the workflow, the people involved and what is getting in the way. We’ll start with the problem and work out a sensible next step.</p><a className="ed-sub-email" href={`mailto:${siteContact.email}`}>{siteContact.email} <ArrowUpRight size={16} aria-hidden="true" /></a></div><ContactForm endpoint="/api/leads" /></div></section>;
+}
+
+export function ContactPage({ email }: { email: string }) {
+  return (
+    <PageFrame contactEmail={email}>
+      <section id="main-content" className="ed-sub-hero ed-contact-page">
+        <div className="ed-container ed-sub-contact-grid">
+          <div>
+            <h1>Contact DHI Software Systems</h1>
+            <p>Tell our Hyderabad team what you’re building, who will use it, and which workflow or integration you need help with.</p>
+            <div className="ed-contact-links">
+              <a className="ed-btn ed-btn-ghost" href={`mailto:${email}`}>{email}</a>
+              <a className="ed-btn ed-btn-ghost" href={`tel:${siteContact.telephone}`}>{siteContact.phoneLabel}</a>
+            </div>
+          </div>
+          <div className="w-full"><ContactForm endpoint="/api/leads" /></div>
+        </div>
+      </section>
+    </PageFrame>
+  );
 }
 
 const portfolioSlugByTitle: Record<string, string> = {
@@ -52,7 +73,7 @@ function portfolioHref(title: string) {
 
 export function ServicesLandingPage() {
   return <PageFrame><div id="main-content" className="ed-sub-main">
-    <section className="ed-sub-hero"><div className="ed-container"><Link className="ed-back-link" href="/"><ArrowLeft size={15} aria-hidden="true" /> DHISOFT</Link><h1>Software development services</h1><p>DHISOFT builds custom applications and SaaS products, connects existing systems through APIs, and turns manual business processes into software.</p><Link className="ed-btn ed-btn-dark" href="/#contact">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
+    <section className="ed-sub-hero"><div className="ed-container"><Link className="ed-back-link" href="/"><ArrowLeft size={15} aria-hidden="true" /> DHISOFT</Link><h1>Software development services</h1><p>DHISOFT builds custom applications and SaaS products, connects existing systems through APIs, and turns manual business processes into software.</p><Link className="ed-btn ed-btn-dark" href="#contact">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
     <section className="ed-sub-section ed-services-list"><div className="ed-container"><h2>Ways we can help</h2><div className="ed-service-links">{servicePages.map((service) => <ServiceLink key={service.slug} service={service} />)}</div></div></section>
     <ContactCallout />
   </div></PageFrame>;
@@ -63,6 +84,17 @@ function ServiceLink({ service }: { service: ServicePageContent }) {
 }
 
 function ProjectPlanningSection({ planning }: { planning: NonNullable<ServicePageContent["planning"]> }) {
+  if ("intro" in planning) {
+    return (
+      <section className="ed-sub-section ed-project-planning">
+        <div className="ed-container ed-about-copy">
+          <h2>{planning.title}</h2>
+          <p>{planning.intro}</p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="ed-sub-section ed-project-planning">
       <div className="ed-container ed-service-story">
@@ -89,7 +121,7 @@ function ProjectPlanningSection({ planning }: { planning: NonNullable<ServicePag
 
 export function ServiceDetailPage({ service }: { service: ServicePageContent }) {
   return <PageFrame><div id="main-content" className="ed-sub-main">
-    <section className="ed-sub-hero"><div className="ed-container"><Link className="ed-back-link" href="/services"><ArrowLeft size={15} aria-hidden="true" /> All services</Link><h1>{service.title}</h1><p>{service.summary}</p><Link className="ed-btn ed-btn-dark" href="/#contact">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
+    <section className="ed-sub-hero"><div className="ed-container"><Link className="ed-back-link" href="/services"><ArrowLeft size={15} aria-hidden="true" /> All services</Link><h1>{service.title}</h1><p>{service.summary}</p><Link className="ed-btn ed-btn-dark" href="#contact">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
     <section className="ed-sub-section"><div className="ed-container ed-service-story"><div><h2>The problem</h2><p>{service.problem}</p><h2>How we approach it</h2><p>{service.approach}</p></div><div><h2>What we can build</h2><ul>{service.solution.map((item) => <li key={item}>{item}</li>)}</ul><h2>Common use cases</h2><ul>{service.useCases.map((item) => <li key={item}>{item}</li>)}</ul></div></div></section>
     {service.relatedWork.length > 0 && <section className="ed-sub-work"><div className="ed-container"><h2>Related work in the portfolio</h2><p>Explore the systems and demos already represented in the DHISOFT portfolio.</p><div className="ed-sub-project-links">{service.relatedWork.map((name) => <Link key={name} href={portfolioHref(name)}>{name}<ArrowUpRight size={15} aria-hidden="true" /></Link>)}</div></div></section>}
     {service.planning && <ProjectPlanningSection planning={service.planning} />}
@@ -100,7 +132,7 @@ export function ServiceDetailPage({ service }: { service: ServicePageContent }) 
 
 export function TravelIndustryPage() {
   return <PageFrame><div id="main-content" className="ed-sub-main">
-    <section className="ed-sub-hero ed-travel-hero"><div className="ed-container"><Link className="ed-back-link" href="/services"><ArrowLeft size={15} aria-hidden="true" /> Services</Link><h1>{travelIndustry.title}</h1><p>{travelIndustry.summary}</p><Link className="ed-btn ed-btn-dark" href="/#contact">Discuss a travel product <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
+    <section className="ed-sub-hero ed-travel-hero"><div className="ed-container"><Link className="ed-back-link" href="/services"><ArrowLeft size={15} aria-hidden="true" /> Services</Link><h1>{travelIndustry.title}</h1><p>{travelIndustry.summary}</p><Link className="ed-btn ed-btn-dark" href="#contact">Discuss a travel product <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
     <section className="ed-sub-section"><div className="ed-container ed-service-story"><div><h2>One journey. Many connected steps.</h2><p>{travelIndustry.problem}</p><h2>Designed around the booking lifecycle</h2><p>{travelIndustry.approach}</p></div><div><h2>Travel product capabilities</h2><ul>{travelIndustry.capabilities.map((item) => <li key={item}>{item}</li>)}</ul></div></div></section>
     <section className="ed-sub-section">
       <div className="ed-container ed-service-story">
@@ -127,26 +159,27 @@ export function TravelIndustryPage() {
 
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const service = getServicePage(study.serviceSlug);
+  const screenshot = study.screenshot;
 
   return (
     <PageFrame>
       <article id="main-content" className="ed-sub-main">
-        <header className="ed-sub-hero ed-case-hero">
+        <header className={screenshot ? "ed-sub-hero ed-case-hero" : "ed-sub-hero"}>
           <div className="ed-container">
             <div>
               <Link className="ed-back-link" href="/#work"><ArrowLeft size={15} aria-hidden="true" /> Selected work</Link>
               <h1>{study.title}</h1>
               <p>{study.summary}</p>
-              <div className="ed-actions">
-                <a className="ed-btn ed-btn-dark" href={study.demoUrl}>Open public demo <ArrowUpRight size={15} aria-hidden="true" /></a>
+              {(study.demoUrl || study.sourceUrl || study.recording) && <div className="ed-actions">
+                {study.demoUrl && <a className="ed-btn ed-btn-dark" href={study.demoUrl}>Open public demo <ArrowUpRight size={15} aria-hidden="true" /></a>}
                 {study.sourceUrl && <a className="ed-btn ed-btn-ghost" href={study.sourceUrl}>View source on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>}
                 {study.recording && <a className="ed-btn ed-btn-ghost" href="#recording">Watch the recording</a>}
-              </div>
+              </div>}
             </div>
-            <figure className="ed-case-shot">
-              <Image src={study.screenshot.src} alt={study.screenshot.alt} width={1280} height={800} sizes="(max-width: 900px) 95vw, (max-width: 1440px) 52vw, 720px" />
-              <figcaption>{study.screenshot.caption}</figcaption>
-            </figure>
+            {screenshot && <figure className="ed-case-shot">
+              <Image src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} sizes="(max-width: 900px) 95vw, (max-width: 1440px) 52vw, 720px" />
+              <figcaption>{screenshot.caption}</figcaption>
+            </figure>}
           </div>
         </header>
         <section className="ed-sub-section ed-case-body">
@@ -169,7 +202,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
             </div>
             {study.recording && <section id="recording" className="ed-case-recording">
               <h2>Project walkthrough</h2>
-              <video controls preload="none" playsInline width={1280} height={800} poster={study.screenshot.src} aria-label={`${study.title} walkthrough`}>
+              <video controls preload="none" playsInline width={1280} height={800} poster={screenshot?.src} aria-label={`${study.title} walkthrough`}>
                 <source src={study.recording} type="video/mp4" />
                 <a href={study.recording}>Open the walkthrough video</a>
               </video>
@@ -180,9 +213,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           <div className="ed-container">
             <h2>Build a similar system</h2>
             <div className="ed-sub-project-links">
-              <Link href="/industries/travel-hospitality">Travel software development <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              {study.industry === "travel-hospitality" && <Link href="/industries/travel-hospitality">Travel software development <ArrowUpRight size={15} aria-hidden="true" /></Link>}
               {service && <Link href={`/services/${service.slug}`}>{service.title} <ArrowUpRight size={15} aria-hidden="true" /></Link>}
-              <Link href="/#contact">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              <Link href="/contact">Discuss your project <ArrowUpRight size={15} aria-hidden="true" /></Link>
             </div>
           </div>
         </section>

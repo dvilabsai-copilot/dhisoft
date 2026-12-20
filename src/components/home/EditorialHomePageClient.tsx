@@ -23,6 +23,7 @@ import VideoModal from "@/components/home/VideoModal";
 import { getCmsIcon } from "@/lib/icon-map";
 import { activeSorted, type CmsProject, type HomeContent } from "@/types/cms";
 import { defaultHomeContent } from "@/content/default-home-content";
+import { siteContact } from "@/content/site-contact";
 import { caseStudies, caseStudyHref, getCaseStudy } from "@/content/case-studies";
 import "./editorial-home.css";
 
@@ -174,8 +175,7 @@ function EditorialSectionIntro({ kicker: _kicker, title, text }: { kicker: strin
   );
 }
 
-export default function EditorialHomePageClient({ content }: { content: HomeContent }) {
-  const contactEmail = content.footer.email === "hello@dhisoft.com" ? defaultHomeContent.footer.email : content.footer.email;
+export default function EditorialHomePageClient({ content, contactEmail }: { content: HomeContent; contactEmail: string }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState<ProjectFilter>("All");
   const [search, setSearch] = useState("");
@@ -233,6 +233,7 @@ const [selectedKey, setSelectedKey] = useState<string>(
   };
 
   const navLinks = content.navigation.links;
+  const contactHref = ["#contact", "/#contact"].includes(content.navigation.cta.href) ? "/contact" : content.navigation.cta.href;
 
   return (
     <main className="ed" id="top">
@@ -248,9 +249,9 @@ const [selectedKey, setSelectedKey] = useState<string>(
             {navLinks.map((link) => <a key={link.href} href={link.href} onClick={() => setMobileNavOpen(false)}>{link.label}</a>)}
             <Link href="/services" onClick={() => setMobileNavOpen(false)}>Services</Link>
             <Link href="/about" onClick={() => setMobileNavOpen(false)}>About</Link>
-            <a className="ed-mobile-nav-contact" href={content.navigation.cta.href} onClick={() => setMobileNavOpen(false)}>{content.navigation.cta.label} <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a className="ed-mobile-nav-contact" href={contactHref} onClick={() => setMobileNavOpen(false)}>{content.navigation.cta.label} <ArrowUpRight size={14} aria-hidden="true" /></a>
           </nav>
-          <a className="ed-btn ed-btn-dark ed-nav-cta" href={content.navigation.cta.href}>{content.navigation.cta.label} <ArrowUpRight size={14} /></a>
+          <a className="ed-btn ed-btn-dark ed-nav-cta" href={contactHref}>{content.navigation.cta.label} <ArrowUpRight size={14} /></a>
           <button type="button" className="ed-icon-btn ed-nav-toggle" onClick={() => setMobileNavOpen((value) => !value)} aria-controls="primary-navigation" aria-expanded={mobileNavOpen} aria-label={mobileNavOpen ? "Close menu" : "Open menu"}>
             {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -336,7 +337,16 @@ const [selectedKey, setSelectedKey] = useState<string>(
           <div className="ed-cards ed-cards-four">
             {activeSorted(content.products.items).map((item) => { const Icon = getCmsIcon(item.icon); return <article key={item.key} className="ed-info-card"><Icon size={23} /><h3>{item.title}</h3><p>{item.text}</p></article>; })}
           </div>
-          <div className="ed-capabilities-footer"><p>We help businesses scope and build customer portals, operations tools, and software integrations.</p><Link href="/services/custom-software" className="ed-inline-link">Custom software development services <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+          <div className="ed-capabilities-footer">
+            <p>We help businesses scope and build customer portals, operations tools, and software integrations.</p>
+            <nav className="ed-capability-links" aria-label="Software development services">
+              <Link href="/services/custom-software" className="ed-inline-link">Custom software development services <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link href="/services/saas-product-engineering" className="ed-inline-link">SaaS product development <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link href="/services/enterprise-workflows" className="ed-inline-link">Enterprise workflow software development <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link href="/services/api-integrations" className="ed-inline-link">API development and integrations <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link href="/services/ai-automation" className="ed-inline-link">AI integration and workflow automation <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </nav>
+          </div>
           <div className="ed-subsection-heading"><h3>From idea to operation</h3><span>THREE CORE CAPABILITIES</span></div>
           <div className="ed-cards ed-cards-three">
             {activeSorted(content.capabilities.items).map((item) => { const Icon = getCmsIcon(item.icon); return <article key={item.key} className="ed-info-card"><Icon size={23} /><h3>{item.title}</h3><p>{item.text}</p></article>; })}
@@ -384,7 +394,7 @@ const [selectedKey, setSelectedKey] = useState<string>(
         <div className="ed-container ed-pricing-grid"><div><h2>{content.pricing.heading}</h2><p>{content.pricing.description}</p></div><div className="ed-pricing-card"><h3>{content.pricing.priceText}</h3><p>{content.pricing.cardDescription}</p><div className="ed-pills">{["Real users", "Clear constraints", "Useful milestones"].map((item) => <span key={item} className="ed-pill">{item}</span>)}</div></div></div>
       </section>
 
-      <section id="contact" className="ed-section ed-contact"><div className="ed-container ed-contact-grid"><div><h2>Let’s build what’s next.</h2><p>Tell us about the workflow, the users, and the problem you&apos;re trying to make simpler.</p><div className="ed-contact-links"><a className="ed-btn ed-btn-ghost" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowUpRight size={14} /></a><a className="ed-btn ed-btn-ghost" href="tel:+917207160372"><Phone size={16} aria-hidden="true" />+91 7207160372</a></div></div><div className="ed-contact-form"><ContactForm endpoint="/api/leads" /></div></div></section>
+      <section id="contact" className="ed-section ed-contact"><div className="ed-container ed-contact-grid"><div><h2>Let’s build what’s next.</h2><p>Tell us about the workflow, the users, and the problem you&apos;re trying to make simpler.</p><div className="ed-contact-links"><a className="ed-btn ed-btn-ghost" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowUpRight size={14} /></a><a className="ed-btn ed-btn-ghost" href={`tel:${siteContact.telephone}`}><Phone size={16} aria-hidden="true" />{siteContact.phoneLabel}</a></div></div><div className="ed-contact-form"><ContactForm endpoint="/api/leads" /></div></div></section>
 
       <footer className="ed-footer"><div className="ed-container"><div className="ed-footer-grid"><div>
       
@@ -392,7 +402,7 @@ const [selectedKey, setSelectedKey] = useState<string>(
   <Image src="/images/dhisoft-logo.png" alt="DHISOFT" width={625} height={451} />
 </a>
 
-<p>{content.footer.description}</p></div><div><h2>Explore</h2>{[{ label: "Selected work", href: "#work" }, { label: "What we build", href: "#capabilities" }, { label: "All services", href: "/services" }, { label: "Travel & hospitality", href: "/industries/travel-hospitality" }, { label: "About DHI", href: "/about" }, { label: "Industries", href: "#domains" }, { label: "Engineering", href: "#engineering" }, { label: "Process", href: "#process" }].map((link) => link.href.startsWith("/") ? <Link key={link.href} href={link.href}>{link.label}</Link> : <a key={link.href} href={link.href}>{link.label}</a>)}</div><div><h2>Contact</h2><a href="https://github.com/dvilabsai-copilot/dhisoft" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href={`mailto:${contactEmail}`}>Email DHISOFT ↗</a><a href="tel:+917207160372">+91 7207160372</a><a href="#contact">Start a project ↗</a></div></div><div className="ed-footer-wordmark ed-reveal" aria-hidden="true">DHISOFT</div><div className="ed-footer-bottom"><span>© {new Date().getFullYear()} {content.footer.brandName}</span><span>Real products. Clear scope. No invented outcomes.</span></div></div></footer>
+<p>{content.footer.description}</p></div><div><h2>Explore</h2>{[{ label: "Selected work", href: "#work" }, { label: "What we build", href: "#capabilities" }, { label: "All services", href: "/services" }, { label: "Travel & hospitality", href: "/industries/travel-hospitality" }, { label: "About DHI", href: "/about" }, { label: "Industries", href: "#domains" }, { label: "Engineering", href: "#engineering" }, { label: "Process", href: "#process" }].map((link) => link.href.startsWith("/") ? <Link key={link.href} href={link.href}>{link.label}</Link> : <a key={link.href} href={link.href}>{link.label}</a>)}</div><div><h2>Contact</h2><a href="https://github.com/dvilabsai-copilot/dhisoft" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href={`mailto:${contactEmail}`}>Email DHISOFT ↗</a><a href={`tel:${siteContact.telephone}`}>{siteContact.phoneLabel}</a><Link href="/contact">Start a project ↗</Link></div></div><div className="ed-footer-wordmark ed-reveal" aria-hidden="true">DHISOFT</div><div className="ed-footer-bottom"><span>© {new Date().getFullYear()} {content.footer.brandName}</span><span>Real products. Clear scope. No invented outcomes.</span></div></div></footer>
 
       {detailProject && <ProjectDetail key={detailProject.key} project={detailProject} onClose={closeDetails} onPlay={setPlaying} />}
       {playing && <VideoModal project={playing} onClose={() => setPlaying(null)} />}

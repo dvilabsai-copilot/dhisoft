@@ -1,5 +1,6 @@
 import type { HomeContent } from "../types/cms";
 import { homeSearchDescription, homeSearchTitle } from "./home-seo";
+import { siteContact } from "./site-contact";
 
 export const defaultHomeContent: HomeContent = {
   navigation: {
@@ -138,7 +139,7 @@ export const defaultHomeContent: HomeContent = {
   footer: {
     brandName: "DHISOFT",
     description: "SaaS & product engineering for complex businesses.",
-    email: "info@dhisoft.in",
+    email: siteContact.email,
   },
   dashboard: {
     enabled: false,

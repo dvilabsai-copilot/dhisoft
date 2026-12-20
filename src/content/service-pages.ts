@@ -1,4 +1,4 @@
-type ProjectPlanning = {
+type ProjectPlanning = { title: string; intro: string } | {
   title: string;
   items: { title: string; description: string }[];
   questions: { question: string; answer: string }[];
@@ -50,6 +50,10 @@ export const servicePages: ServicePageContent[] = [
     useCases: ["Turn an internal tool into a product", "Build a new B2B SaaS platform", "Extend an existing product with new workflows"],
     approach: "We identify the core job customers will use the product for and build the first release around it. We design tenant data boundaries, user permissions and onboarding together so later product workflows, billing or integrations have a clear place to fit.",
     relatedWork: ["Voya Vendor Platform", "Community Events SaaS", "Rural Skill & Livelihood OS"],
+    planning: {
+      title: "What belongs in the first SaaS release?",
+      intro: "Start with one customer workflow, the roles that use it, and the data each tenant needs to keep separate.",
+    },
   },
   {
     slug: "enterprise-workflows",
@@ -61,6 +65,10 @@ export const servicePages: ServicePageContent[] = [
     useCases: ["Coordinate requests across departments", "Track work from intake through completion", "Create operational views for different roles"],
     approach: "We make the workflow explicit: who acts, what information they need, what changes next and how exceptions are handled.",
     relatedWork: ["Yes We Care Admin Panel", "Travel OS", "Mortgage UWA"],
+    planning: {
+      title: "Which approval workflow should we digitise first?",
+      intro: "Bring one recent request and show who submitted it, who approved it, and what happened when it was returned or escalated.",
+    },
   },
   {
     slug: "api-integrations",
@@ -72,6 +80,10 @@ export const servicePages: ServicePageContent[] = [
     useCases: ["Connect a booking or payment provider", "Synchronize product and operational data", "Expose a stable API for partner systems"],
     approach: "We agree which system owns each record, how data is validated, and how to detect and handle a failed exchange. For payments or bookings, we design retries and webhooks around the risk of duplicate events.",
     relatedWork: ["RainWood Direct Booking Engine", "Voya Vendor Platform", "Travel OS"],
+    planning: {
+      title: "What do we need before connecting two systems?",
+      intro: "Identify which system owns each record, how updates arrive, and how staff should recover a failed or duplicate update.",
+    },
   },
   {
     slug: "ai-automation",
@@ -83,6 +95,10 @@ export const servicePages: ServicePageContent[] = [
     useCases: ["Assist staff with repetitive information tasks", "Add guided search or summarization to an application", "Reduce manual movement between workflow steps"],
     approach: "We start with a bounded use case, identify where a person stays in control, and evaluate the integration against the workflow before expanding it.",
     relatedWork: [],
+    planning: {
+      title: "Where should people review AI output?",
+      intro: "Pick one document or data task, define acceptable output, and identify which decisions require approval before anything is saved or sent.",
+    },
   },
 ];
 
